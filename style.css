@@ -328,9 +328,9 @@ body.light .status-dot {
 
 .portrait-frame {
   position: absolute;
-  bottom: -14px;
-  width: min(42vw, 410px);
-  height: min(48vh, 430px);
+  bottom: -22px;
+  width: min(44vw, 450px);
+  height: min(52vh, 470px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -343,16 +343,16 @@ body.light .status-dot {
 .portrait-frame::before {
   content: '';
   position: absolute;
-  inset: 14% 12% 6%;
+  inset: 12% 10% 4%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(203, 255, 89, 0.14), rgba(182, 132, 255, 0.08) 52%, transparent 74%);
-  filter: blur(26px);
+  background: radial-gradient(circle, rgba(203, 255, 89, 0.18), rgba(182, 132, 255, 0.11) 50%, transparent 74%);
+  filter: blur(28px);
   transform: translateZ(-24px);
   pointer-events: none;
 }
 
 body.light .portrait-frame::before {
-  background: radial-gradient(circle, rgba(164, 210, 52, 0.22), rgba(107, 62, 199, 0.08) 52%, transparent 74%);
+  background: radial-gradient(circle, rgba(164, 210, 52, 0.24), rgba(107, 62, 199, 0.10) 50%, transparent 74%);
 }
 
 .portrait {
@@ -362,8 +362,8 @@ body.light .portrait-frame::before {
   align-items: flex-end;
   justify-content: center;
   overflow: hidden;
-  mask-image: radial-gradient(ellipse 84% 90% at 50% 45%, #000 66%, transparent 99%);
-  -webkit-mask-image: radial-gradient(ellipse 84% 90% at 50% 45%, #000 66%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 66%, rgba(0, 0, 0, 0.72) 82%, transparent 99%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 66%, rgba(0, 0, 0, 0.72) 82%, transparent 99%);
 }
 
 .portrait img {
