@@ -549,46 +549,6 @@ body.light .scroll b {
 }
 
 /* ==========================================================================
-   KINETIC RIBBON
-   ========================================================================== */
-.landing-ribbon {
-  overflow: hidden;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-alt);
-  padding: 15px 0;
-}
-
-.landing-ribbon-track {
-  display: flex;
-  width: max-content;
-  animation: ribbon-scroll 28s linear infinite;
-}
-
-.landing-ribbon-group {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding-right: 28px;
-  font: 500 12px 'DM Mono', monospace;
-  letter-spacing: 0.14em;
-  color: var(--muted);
-}
-
-.landing-ribbon-group i {
-  font-style: normal;
-  color: var(--accent);
-}
-
-body.light .landing-ribbon-group i {
-  color: #4b6500;
-}
-
-@keyframes ribbon-scroll {
-  to { transform: translateX(-50%); }
-}
-
-/* ==========================================================================
    SHARED SECTION STYLING & 3D CARD PRIMITIVES
    ========================================================================== */
 .section {
