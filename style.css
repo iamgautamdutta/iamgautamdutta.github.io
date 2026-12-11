@@ -370,10 +370,10 @@ body.light .status-dot {
   user-select: none;
   transform-origin: 50% 50%;
   transform: scaleY(-0.86);
-  opacity: 0.28;
-  filter: blur(0.6px);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.32) 45%, transparent 86%);
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.32) 45%, transparent 86%);
+  opacity: 0.34;
+  filter: blur(0.5px);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.38) 48%, transparent 88%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.38) 48%, transparent 88%);
 }
 
 body.light .hero-title::after {
