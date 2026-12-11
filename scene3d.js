@@ -180,7 +180,7 @@ function initHeroScene() {
     satellites.push({ sat, radius: spec.r, angle: idx * 2.4, speed: 0.48 + idx * 0.14 });
   });
 
-  // 3D Ambient Starfield (restrained and airy)
+  // 3D Ambient Starfield (restrained and airy) + Subtle Neural Constellation Filaments
   const count = 280;
   const positions = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
@@ -203,6 +203,29 @@ function initHeroScene() {
   const particles = new THREE.Points(particleGeo, particleMat);
   scene.add(particles);
 
+  // Subtle connecting constellation lines between nearby inner particles
+  const lineVerts = [];
+  const sampleCount = 72;
+  for (let i = 0; i < sampleCount; i++) {
+    const ax = positions[i * 3], ay = positions[i * 3 + 1], az = positions[i * 3 + 2];
+    for (let j = i + 1; j < sampleCount; j++) {
+      const bx = positions[j * 3], by = positions[j * 3 + 1], bz = positions[j * 3 + 2];
+      const d2 = (ax - bx) ** 2 + (ay - by) ** 2 + (az - bz) ** 2;
+      if (d2 < 8.5) {
+        lineVerts.push(ax, ay, az, bx, by, bz);
+      }
+    }
+  }
+  const constGeo = new THREE.BufferGeometry();
+  constGeo.setAttribute('position', new THREE.Float32BufferAttribute(lineVerts, 3));
+  const constMat = new THREE.LineBasicMaterial({
+    color: 0xb684ff,
+    transparent: true,
+    opacity: 0.11
+  });
+  const constellation = new THREE.LineSegments(constGeo, constMat);
+  scene.add(constellation);
+
   function syncHeroTheme() {
     const p = getThemePalette();
     outerWireMat.color.setHex(p.wire);
@@ -214,6 +237,8 @@ function initHeroScene() {
     innerMat.opacity = p.light ? 0.32 : 0.55;
     particleMat.color.setHex(p.particle);
     particleMat.opacity = p.light ? 0.34 : 0.42;
+    constMat.color.setHex(p.violet);
+    constMat.opacity = p.light ? 0.12 : 0.11;
     rimLight.color.setHex(p.accent);
     fillLight.color.setHex(p.violet);
     orbitalRings[0].mat.color.setHex(p.accent);
@@ -244,11 +269,18 @@ function initHeroScene() {
   let targetY = 0;
   let currentX = 0;
   let currentY = 0;
+  let spinImpulse = 0;
 
   window.addEventListener('pointermove', (e) => {
     targetX = (e.clientX / window.innerWidth - 0.5) * 2;
     targetY = (e.clientY / window.innerHeight - 0.5) * 2;
   }, { passive: true });
+
+  canvas.parentElement.addEventListener('click', (e) => {
+    if (!e.target.closest('a, button') && !reducedMotion) {
+      spinImpulse = 1.6;
+    }
+  });
 
   let isHeroVisible = true;
   if ('IntersectionObserver' in window) {
@@ -278,21 +310,24 @@ function initHeroScene() {
     camera.position.z = 8.6 + scrollRatio * 2.2;
     camera.lookAt(0, 0, 0);
 
-    outerMesh.rotation.y += dt * 0.14;
+    spinImpulse *= 0.94;
+    const speedBoost = 1 + spinImpulse * 2.2;
+
+    outerMesh.rotation.y += dt * 0.14 * speedBoost;
     outerMesh.rotation.x += dt * 0.07;
-    innerCore.rotation.y -= dt * 0.28;
+    innerCore.rotation.y -= dt * 0.28 * speedBoost;
     innerCore.rotation.z += dt * 0.12;
-    innerWire.rotation.y += dt * 0.18;
+    innerWire.rotation.y += dt * 0.18 * speedBoost;
     innerWire.rotation.z -= dt * 0.09;
 
-    const breathe = 1 + Math.sin(t * 1.4) * 0.035;
+    const breathe = 1 + Math.sin(t * 1.4) * 0.035 + spinImpulse * 0.04;
     innerCore.scale.setScalar(breathe);
 
     orbitalRings.forEach((item, i) => {
-      item.ring.rotation.z += dt * item.speed * (i % 2 === 0 ? 1 : -1);
+      item.ring.rotation.z += dt * item.speed * speedBoost * (i % 2 === 0 ? 1 : -1);
     });
     satellites.forEach((s) => {
-      s.angle += dt * s.speed;
+      s.angle += dt * s.speed * speedBoost;
       s.sat.position.set(Math.cos(s.angle) * s.radius, Math.sin(s.angle) * s.radius, 0);
       s.sat.rotation.x += dt * 1.5;
       s.sat.rotation.y += dt * 1.8;
@@ -300,6 +335,7 @@ function initHeroScene() {
 
     particles.rotation.y = t * 0.025 + currentX * 0.12;
     particles.rotation.x = currentY * 0.08;
+    constellation.rotation.copy(particles.rotation);
 
     renderer.render(scene, camera);
   }
@@ -701,8 +737,28 @@ function initShowcaseScene() {
   gridHelper.position.y = -1.25;
   scene.add(gridHelper);
 
+  // Floating holographic dust motes inside the 3D showcase stage
+  const moteCount = 90;
+  const motePos = new Float32Array(moteCount * 3);
+  for (let i = 0; i < moteCount; i++) {
+    motePos[i * 3] = (Math.random() - 0.5) * 7.5;
+    motePos[i * 3 + 1] = -0.9 + Math.random() * 3.4;
+    motePos[i * 3 + 2] = (Math.random() - 0.5) * 7.5;
+  }
+  const moteGeo = new THREE.BufferGeometry();
+  moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+  const moteMat = new THREE.PointsMaterial({
+    color: 0xcbff59,
+    size: 0.04,
+    transparent: true,
+    opacity: 0.45
+  });
+  const motes = new THREE.Points(moteGeo, moteMat);
+  scene.add(motes);
+
   let activeKey = 'rentndbuy';
   let activeModel = null;
+  let enterProgress = 1;
 
   function buildActiveModel(key) {
     if (activeModel) {
@@ -713,6 +769,8 @@ function initShowcaseScene() {
     else if (key === 'sentinelguard') activeModel = buildSentinelGuardModel(p);
     else if (key === 'resumeai') activeModel = buildResumeAIModel(p);
     else activeModel = buildFraudShieldModel(p);
+    enterProgress = reducedMotion ? 1 : 0;
+    if (!reducedMotion) activeModel.scale.setScalar(0.76);
     scene.add(activeModel);
   }
 
@@ -724,6 +782,8 @@ function initShowcaseScene() {
     scene.add(gridHelper);
     fillA.color.setHex(p.accent);
     fillB.color.setHex(p.violet);
+    moteMat.color.setHex(p.accent);
+    moteMat.opacity = p.light ? 0.35 : 0.45;
     buildActiveModel(activeKey);
   }
   updateGridTheme();
@@ -830,9 +890,18 @@ function initShowcaseScene() {
   function animate() {
     if (!reducedMotion) requestAnimationFrame(animate);
     if (!isShowcaseVisible && !reducedMotion) return;
+    const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
+    if (enterProgress < 1 && activeModel) {
+      enterProgress = Math.min(1, enterProgress + dt * 3.6);
+      const eased = 1 - Math.pow(1 - enterProgress, 3);
+      activeModel.scale.setScalar(0.76 + 0.24 * eased);
+    }
     if (activeModel?.userData?.animate && !reducedMotion) {
       activeModel.userData.animate(t);
+    }
+    if (!reducedMotion) {
+      motes.rotation.y = t * 0.04;
     }
     controls.update();
     renderer.render(scene, camera);

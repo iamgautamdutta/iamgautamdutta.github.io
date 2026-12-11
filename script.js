@@ -420,6 +420,47 @@ contactForm?.addEventListener('submit', (e) => {
   location.href = `mailto:duttagautam410@gmail.com?subject=${subject}&body=${body}`;
 });
 
+/* Ambient Cursor Aura & Subtle Magnetic Pull on Fine Pointers */
+if (!reducedMotion && finePointer) {
+  const aura = document.createElement('div');
+  aura.className = 'cursor-aura';
+  aura.setAttribute('aria-hidden', 'true');
+  document.body.prepend(aura);
+
+  let auraRaf = 0;
+  let ax = -500;
+  let ay = -500;
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      ax = e.clientX;
+      ay = e.clientY;
+      if (auraRaf) return;
+      auraRaf = requestAnimationFrame(() => {
+        aura.style.transform = `translate3d(${ax}px, ${ay}px, 0) translate(-50%, -50%)`;
+        document.body.classList.add('has-pointer-aura');
+        auraRaf = 0;
+      });
+    },
+    { passive: true }
+  );
+  document.documentElement.addEventListener('pointerleave', () => {
+    document.body.classList.remove('has-pointer-aura');
+  });
+
+  document.querySelectorAll('.btn-primary-3d, .cert-rail-controls button, .topbar .theme').forEach((btn) => {
+    btn.addEventListener('pointermove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const dy = ((e.clientY - r.top) / r.height - 0.5) * 8;
+      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.transform = '';
+    });
+  });
+}
+
 /* Subtle Click Ripple Feedback */
 if (!reducedMotion) {
   document.addEventListener('click', (event) => {
