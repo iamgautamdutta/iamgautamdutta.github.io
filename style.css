@@ -345,6 +345,7 @@ body.light .status-dot {
 }
 
 .hero-title {
+  position: relative;
   font: 700 clamp(78px, 19vw, 280px) / 0.82 'Space Grotesk', sans-serif;
   letter-spacing: -0.09em;
   margin: 0;
@@ -355,6 +356,28 @@ body.light .status-dot {
   transform: translate3d(var(--hero-title-x, 0px), var(--hero-title-y, 0px), -40px);
   transition: transform 0.2s ease-out;
   animation: hero-title-in 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-title::after {
+  content: 'GAUTAM';
+  position: absolute;
+  left: 0;
+  top: calc(100% + 2px);
+  width: 100%;
+  color: inherit;
+  text-shadow: none;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 50% 50%;
+  transform: scaleY(-0.86);
+  opacity: 0.28;
+  filter: blur(0.6px);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.32) 45%, transparent 86%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.32) 45%, transparent 86%);
+}
+
+body.light .hero-title::after {
+  opacity: 0.18;
 }
 
 @keyframes hero-title-in {
