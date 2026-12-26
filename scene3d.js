@@ -41,7 +41,7 @@ const SHOWCASE_DATA = {
     kicker: 'FINTECH · AI FRAUD DETECTION · LIVE MONITOR',
     title: 'FraudShield',
     desc: 'AI-powered credit card fraud analytics dashboard for inspecting suspicious transactions, scoring risk vectors, and monitoring live anomalies.',
-    url: 'https://fraudshield13.lovable.app',
+    url: 'https://iamgautamdutta.github.io/FraudShield/',
     metrics: [
       ['PRECISION', '87% Detection'],
       ['FALSE POS', '0.19% Rate'],

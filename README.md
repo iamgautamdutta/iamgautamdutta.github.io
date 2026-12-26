@@ -32,7 +32,7 @@ Personal 3D portfolio website of **Gautam Dutta**, an AI & Data Science student 
 | **RentndBuy** | Direct owner-to-tenant real-estate platform for Palam, Delhi | https://rentndbuy.vercel.app/ |
 | **SentinelGuard** | Real-time RTO risk scoring for Indian COD orders using LightGBM | https://sentinelguard-phi.vercel.app/ |
 | **ResumeAI (Career Pro)** | AI resume analyzer and career assistant with ATS scoring | https://iamgautamdutta.github.io/ResumeAI/ |
-| **FraudShield** | AI-powered credit card fraud analytics and monitoring dashboard | https://fraudshield13.lovable.app |
+| **FraudShield** | AI-powered credit card fraud analytics and monitoring dashboard | https://iamgautamdutta.github.io/FraudShield/ |
 
 ## Built With
 
