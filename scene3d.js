@@ -29,12 +29,12 @@ const SHOWCASE_DATA = {
   resumeai: {
     kicker: 'AI CAREER ASSISTANT · ATS SCORING · LIVE DEMO',
     title: 'ResumeAI (Career Pro)',
-    desc: 'AI-powered resume analyzer and career assistant with ATS scoring, job-description skill matching, formatting feedback, and tailored rewrites.',
+    desc: 'Privacy-first resume analyzer with ATS scoring, ESCO skill matching, bullet rewrite suggestions, highlighted text inspection, and printable reports.',
     url: 'https://iamgautamdutta.github.io/ResumeAI/',
     metrics: [
       ['ATS SCORE', '87 / 100 Engine'],
-      ['PARSING', 'PDF & DOCX'],
-      ['SECURITY', 'Audit Logged']
+      ['PARSING', 'In-Browser PDF/DOCX'],
+      ['PRIVACY', 'Zero Uploads']
     ]
   },
   fraudshield: {
