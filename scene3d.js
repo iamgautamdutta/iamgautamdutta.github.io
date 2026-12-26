@@ -18,7 +18,7 @@ const SHOWCASE_DATA = {
   sentinelguard: {
     kicker: 'INDIA COD · LIGHTGBM · REAL-TIME SCORING',
     title: 'SentinelGuard',
-    desc: 'Real-time RTO risk scoring for Indian COD orders. Trained LightGBM model and address-quality scorer recommend allow, prepayment nudge, or block.',
+    desc: 'Real-time RTO risk engine for Indian COD e-commerce with LightGBM scoring, rural address fallback, ₹ cost-benefit optimizer, and batch simulation.',
     url: 'https://sentinelguard-phi.vercel.app/',
     metrics: [
       ['DATASET', '12,000 Orders'],
