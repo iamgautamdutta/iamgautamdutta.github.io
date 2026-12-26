@@ -14,11 +14,12 @@
   <meta name="twitter:title" content="Gautam Dutta | 3D Portfolio">
   <meta name="twitter:description" content="AI & Data Science student, full-stack developer, and founder of RentndBuy.">
   <title>Gautam Dutta | 3D Portfolio</title>
+  <link rel="canonical" href="https://iamgautamdutta.github.io/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=11">
   <script type="importmap">
     {
       "imports": {
@@ -137,6 +138,7 @@
           <button type="button" class="skill-filter is-active" data-skill-filter="all" role="tab" aria-selected="true">ALL STACK</button>
           <button type="button" class="skill-filter" data-skill-filter="languages" role="tab" aria-selected="false">LANGUAGES</button>
           <button type="button" class="skill-filter" data-skill-filter="frameworks" role="tab" aria-selected="false">FRAMEWORKS</button>
+          <button type="button" class="skill-filter" data-skill-filter="aiml" role="tab" aria-selected="false">AI / ML &amp; 3D</button>
           <button type="button" class="skill-filter" data-skill-filter="cloud" role="tab" aria-selected="false">CLOUD &amp; TOOLS</button>
           <button type="button" class="skill-filter" data-skill-filter="core" role="tab" aria-selected="false">CORE</button>
         </div>
@@ -156,25 +158,30 @@
             <div class="skill-tile" data-skill-cat="languages">
               <small>01 · LANGUAGES</small>
               <p>Python · JavaScript · C++ · SQL · HTML/CSS</p>
-              <div class="skill-chips"><span>Python</span><span>JS (ES6+)</span><span>C++</span><span>SQL</span></div>
+              <div class="skill-chips"><span>Python</span><span>JS (ES6+)</span><span>C++</span><span>SQL</span><span>HTML/CSS</span></div>
             </div>
             <div class="skill-tile" data-skill-cat="frameworks">
               <small>02 · FRAMEWORKS &amp; LIBRARIES</small>
-              <p>React.js · Next.js · Node.js · Flask</p>
-              <div class="skill-chips"><span>React.js</span><span>Next.js</span><span>Node.js</span><span>Flask</span></div>
+              <p>React.js · Next.js · Node.js · Flask · Flutter</p>
+              <div class="skill-chips"><span>React.js</span><span>Next.js</span><span>Node.js</span><span>Flask</span><span>Flutter</span></div>
+            </div>
+            <div class="skill-tile" data-skill-cat="aiml">
+              <small>03 · AI / ML &amp; 3D WEB</small>
+              <p>LightGBM · Scikit-learn · Pandas · Three.js · WebGL</p>
+              <div class="skill-chips"><span>LightGBM</span><span>Scikit-learn</span><span>Pandas</span><span>Three.js</span></div>
             </div>
             <div class="skill-tile" data-skill-cat="cloud">
-              <small>03 · CLOUD &amp; DEVOPS</small>
-              <p>AWS · CI/CD · Automation</p>
-              <div class="skill-chips"><span>AWS</span><span>CI/CD</span><span>Automation</span></div>
+              <small>04 · CLOUD &amp; BACKEND</small>
+              <p>AWS · Supabase · SQLite · CI/CD · Automation</p>
+              <div class="skill-chips"><span>AWS</span><span>Supabase</span><span>SQLite</span><span>CI/CD</span></div>
             </div>
             <div class="skill-tile" data-skill-cat="cloud">
-              <small>04 · DATA &amp; TOOLS</small>
+              <small>05 · DEVELOPER TOOLS</small>
               <p>Git · GitHub · VS Code · Cursor</p>
               <div class="skill-chips"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Cursor</span></div>
             </div>
-            <div class="skill-tile skill-tile-wide" data-skill-cat="core">
-              <small>05 · CORE ENGINEERING</small>
+            <div class="skill-tile" data-skill-cat="core">
+              <small>06 · CORE ENGINEERING</small>
               <p>DSA · Product development · Debugging · Optimization</p>
               <div class="skill-chips"><span>DSA</span><span>Product Dev</span><span>Debugging</span><span>Optimization</span></div>
             </div>
@@ -337,7 +344,10 @@
             <div class="project-tags">12,000 training orders · Rural address fallback · Live API</div>
             <div class="project-card-footer">
               <button type="button" class="inspect-3d-btn" data-inspect-scene="sentinelguard">VIEW IN 3D STAGE ◈</button>
-              <span class="live-link-pill">LIVE DEMO ↗</span>
+              <div class="project-footer-links">
+                <a class="code-link-btn" href="https://github.com/iamgautamdutta/sentinelguard-Razorpay" target="_blank" rel="noopener noreferrer" aria-label="View SentinelGuard source code on GitHub">CODE ↗</a>
+                <span class="live-link-pill">LIVE DEMO ↗</span>
+              </div>
             </div>
           </div>
           <a class="project-hit-area" href="https://sentinelguard-phi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open SentinelGuard live demo"></a>
@@ -369,7 +379,10 @@
             <div class="project-tags">In-browser PDF/DOCX parsing · ESCO skill matching · Printable reports</div>
             <div class="project-card-footer">
               <button type="button" class="inspect-3d-btn" data-inspect-scene="resumeai">VIEW IN 3D STAGE ◈</button>
-              <span class="live-link-pill">LIVE DEMO ↗</span>
+              <div class="project-footer-links">
+                <a class="code-link-btn" href="https://github.com/iamgautamdutta/ResumeAI" target="_blank" rel="noopener noreferrer" aria-label="View ResumeAI source code on GitHub">CODE ↗</a>
+                <span class="live-link-pill">LIVE DEMO ↗</span>
+              </div>
             </div>
           </div>
           <a class="project-hit-area" href="https://iamgautamdutta.github.io/ResumeAI/" target="_blank" rel="noopener noreferrer" aria-label="Open ResumeAI live site"></a>
@@ -399,7 +412,10 @@
             <div class="project-tags">Explained risk signals · Live simulator · Threshold tuning · CSV export</div>
             <div class="project-card-footer">
               <button type="button" class="inspect-3d-btn" data-inspect-scene="fraudshield">VIEW IN 3D STAGE ◈</button>
-              <span class="live-link-pill">LIVE DEMO ↗</span>
+              <div class="project-footer-links">
+                <a class="code-link-btn" href="https://github.com/iamgautamdutta/FraudShield" target="_blank" rel="noopener noreferrer" aria-label="View FraudShield source code on GitHub">CODE ↗</a>
+                <span class="live-link-pill">LIVE DEMO ↗</span>
+              </div>
             </div>
           </div>
           <a class="project-hit-area" href="https://iamgautamdutta.github.io/FraudShield/" target="_blank" rel="noopener noreferrer" aria-label="Open FraudShield live site"></a>
@@ -418,6 +434,12 @@
         <div class="timeline-col">
           <h3>EXPERIENCE</h3>
           <article class="milestone card-3d">
+            <time>MAY 2026 — PRESENT</time>
+            <h4>Open-Source Contributor</h4>
+            <b>GirlScript Summer of Code</b>
+            <p>Selected across AI Agents and Open-Source tracks; contributing to real-world projects with industry mentorship.</p>
+          </article>
+          <article class="milestone card-3d">
             <time>MAY 2026 — SEP 2026</time>
             <h4>Software Engineer Intern</h4>
             <b>PictureTime Digiplex · New Delhi</b>
@@ -428,12 +450,6 @@
             <h4>Python Programming Intern</h4>
             <b>Cantilever Pvt Ltd · New Delhi</b>
             <p>Built a personal finance manager with Python, SQLite and Tkinter, with interactive visualizations and reliable transaction logging.</p>
-          </article>
-          <article class="milestone card-3d">
-            <time>MAY 2026 — PRESENT</time>
-            <h4>Open-Source Contributor</h4>
-            <b>GirlScript Summer of Code</b>
-            <p>Selected across AI Agents and Open-Source tracks; contributing to real-world projects with industry mentorship.</p>
           </article>
           <article class="milestone card-3d">
             <time>PROJECT-BASED EXPERIENCE</time>
@@ -570,8 +586,8 @@
           <label>YOUR NAME<input required name="name" placeholder="Name"></label>
           <label>EMAIL ADDRESS<input required type="email" name="email" placeholder="you@example.com"></label>
           <label>MESSAGE<textarea required name="message" rows="4" placeholder="What’s on your mind?"></textarea></label>
-          <button type="submit"><span>COMPOSE EMAIL</span><span aria-hidden="true">↗</span></button>
-          <small id="form-hint">Opens your email app with your message ready to send.</small>
+          <button type="submit"><span>SEND MESSAGE</span><span aria-hidden="true">↗</span></button>
+          <small id="form-hint" role="status" aria-live="polite">Sends directly from this page (with email app fallback).</small>
         </form>
       </div>
     </section>
@@ -584,6 +600,6 @@
   </footer>
 
   <script type="module" src="scene3d.js?v=10"></script>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

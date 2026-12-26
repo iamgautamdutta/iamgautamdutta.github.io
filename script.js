@@ -240,11 +240,11 @@ runTypewriter(
 );
 
 runTypewriter(document.querySelector('.skill-typewriter'), [
-  'Python · JavaScript · C++ · SQL',
-  'React.js · Next.js · Node.js · Flask',
-  'AWS · CI/CD · Automation',
-  'Git · GitHub · VS Code · Cursor',
-  'DSA · Product Development · Optimization'
+  'Python · JavaScript · C++ · SQL · HTML/CSS',
+  'React.js · Next.js · Node.js · Flask · Flutter',
+  'LightGBM · Scikit-learn · Pandas · Three.js',
+  'AWS · Supabase · SQLite · CI/CD',
+  'Git · GitHub · VS Code · Cursor'
 ]);
 
 /* Stat Count-Up Animation */
@@ -409,15 +409,60 @@ copyBtn?.addEventListener('click', async () => {
 
 const contactForm = document.querySelector('#contact-form');
 const formHint = document.querySelector('#form-hint');
-contactForm?.addEventListener('submit', (e) => {
+contactForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const f = new FormData(e.currentTarget);
-  const subject = encodeURIComponent(`Portfolio message from ${f.get('name')}`);
-  const body = encodeURIComponent(`${f.get('message')}\n\nReply to: ${f.get('email')}`);
+  const form = e.currentTarget;
+  const f = new FormData(form);
+  const name = String(f.get('name') || '').trim();
+  const email = String(f.get('email') || '').trim();
+  const message = String(f.get('message') || '').trim();
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const btnLabel = submitBtn?.querySelector('span:first-child');
+
+  if (submitBtn) submitBtn.disabled = true;
+  if (btnLabel) btnLabel.textContent = 'SENDING...';
   if (formHint) {
-    formHint.textContent = 'Launching your email client with the draft ready...';
+    formHint.classList.remove('is-success', 'is-error');
+    formHint.textContent = 'Delivering your message directly...';
   }
-  location.href = `mailto:duttagautam410@gmail.com?subject=${subject}&body=${body}`;
+
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/duttagautam410@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        message,
+        _subject: `Portfolio message from ${name}`,
+        _captcha: 'false'
+      })
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.success === false || data.success === 'false') {
+      throw new Error(data.message || 'Submission declined');
+    }
+    if (formHint) {
+      formHint.classList.add('is-success');
+      formHint.textContent = "Message sent ✓ I'll reply soon.";
+    }
+    form.reset();
+  } catch {
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const body = encodeURIComponent(`${message}\n\nReply to: ${email}`);
+    if (formHint) {
+      formHint.classList.add('is-error');
+      formHint.textContent = 'Direct send unavailable — opening your email app with the draft ready...';
+    }
+    location.href = `mailto:duttagautam410@gmail.com?subject=${subject}&body=${body}`;
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+    if (btnLabel) btnLabel.textContent = 'SEND MESSAGE';
+  }
 });
 
 /* Ambient Cursor Aura & Subtle Magnetic Pull on Fine Pointers */

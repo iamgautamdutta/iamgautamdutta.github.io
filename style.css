@@ -2026,7 +2026,43 @@ body.light .project:hover .project-meta h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.code-link-btn {
+  position: relative;
+  z-index: 6;
+  pointer-events: auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--fg);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.code-link-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+body.light .code-link-btn {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+body.light .code-link-btn:hover {
+  border-color: #4b6500;
+  color: #4b6500;
 }
 
 .inspect-3d-btn {
@@ -2547,14 +2583,28 @@ form button {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-form button:hover {
+form button:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 12px 26px rgba(203, 255, 89, 0.24);
+}
+
+form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 form > small {
   color: var(--muted);
   font-size: 10px;
+  transition: color 0.2s ease;
+}
+
+form > small.is-success {
+  color: var(--teal);
+}
+
+form > small.is-error {
+  color: #ff809a;
 }
 
 /* ==========================================================================
