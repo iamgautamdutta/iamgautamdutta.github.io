@@ -1,6 +1,15 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(pointer:fine)').matches;
 
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+window.addEventListener('pageshow', () => {
+  if (!window.location.hash) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }
+});
+
 /* Navigation & Mobile Menu */
 const menuBtn = document.querySelector('.menu');
 const nav = document.querySelector('#nav');
@@ -470,7 +479,7 @@ if (!reducedMotion && finePointer) {
   const aura = document.createElement('div');
   aura.className = 'cursor-aura';
   aura.setAttribute('aria-hidden', 'true');
-  document.body.prepend(aura);
+  document.body.append(aura);
 
   let auraRaf = 0;
   let ax = -500;

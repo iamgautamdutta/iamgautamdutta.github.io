@@ -44,6 +44,7 @@ body {
   color: var(--fg);
   font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
+  overflow-anchor: none;
   -webkit-font-smoothing: antialiased;
 }
 
