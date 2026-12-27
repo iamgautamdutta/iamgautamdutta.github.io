@@ -455,10 +455,10 @@ body.light .portrait img {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: end;
   gap: 24px;
-  margin-top: 8px;
+  margin-top: 12px;
   margin-bottom: 16px;
 }
 
@@ -501,19 +501,17 @@ body.light .hero-role {
   50% { opacity: 0; }
 }
 
-.hero-cta-group {
+.hero-footer-meta {
   display: flex;
   align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  justify-content: center;
+  gap: 22px;
 }
 
 .hero-resume-link {
-  font: 500 11px 'DM Mono', monospace;
-  letter-spacing: 0.08em;
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: 0.1em;
   color: var(--muted);
-  padding: 8px 4px;
+  padding: 4px 2px;
   border-bottom: 1px solid var(--line);
   transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -2892,10 +2890,6 @@ body.light .back-progress {
     margin: 0;
     text-align: left;
     max-width: 100%;
-  }
-
-  .hero-cta-group {
-    justify-content: flex-start;
   }
 
   .section {
