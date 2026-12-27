@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0d10">
+  <title>404 — Coordinate Not Found | Gautam Dutta</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d10;
+      --panel: #17171d;
+      --fg: #f4f1ea;
+      --muted: #9b99a3;
+      --line: rgba(255, 255, 255, 0.11);
+      --accent: #cbff59;
+      --accent-ink: #101308;
+      --purple: #b684ff;
+      --teal: #5ce2bd;
+    }
+    body.light {
+      --bg: #f2f0eb;
+      --panel: #ffffff;
+      --fg: #17171b;
+      --muted: #65626b;
+      --line: rgba(24, 24, 28, 0.14);
+      --accent: #cbff59;
+      --accent-ink: #121706;
+      --purple: #6b3ec7;
+      --teal: #0d7e6c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      background:
+        radial-gradient(680px 480px at 50% 42%, rgba(203, 255, 89, 0.10), transparent 68%),
+        radial-gradient(540px 420px at 78% 24%, rgba(182, 132, 255, 0.11), transparent 70%),
+        var(--bg);
+      color: var(--fg);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px clamp(20px, 5vw, 64px);
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .wordmark span { color: var(--accent); }
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--fg);
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .theme-btn:hover { transform: rotate(22deg); border-color: var(--accent); }
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 48px 20px;
+    }
+    .card {
+      position: relative;
+      max-width: 620px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: clamp(32px, 5vw, 52px);
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+    }
+    .orbit {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .spin-slow { transform-origin: 75px 75px; animation: spin 18s linear infinite; }
+    .spin-rev { transform-origin: 75px 75px; animation: spin 12s linear infinite reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(64px, 12vw, 108px);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 440px;
+      margin: 0 auto 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(203, 255, 89, 0.28);
+      transition: transform 0.25s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--fg);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: border-color 0.25s ease;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .quick-links {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+    .quick-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .quick-links a:hover { color: var(--fg); }
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .spin-slow, .spin-rev { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <script>try{if(localStorage.getItem('gautam-portfolio-theme')==='light')document.body.classList.add('light')}catch{}</script>
+  <header>
+    <a class="wordmark" href="/">GAUTAM <span>DUTTA</span></a>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle theme">☼</button>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="err-title">
+      <svg class="orbit" viewBox="0 0 150 150" fill="none" aria-hidden="true">
+        <g class="spin-slow">
+          <circle cx="75" cy="75" r="58" stroke="rgba(203,255,89,0.45)" stroke-width="1.2" stroke-dasharray="4 6"/>
+          <circle cx="133" cy="75" r="4" fill="#cbff59"/>
+        </g>
+        <g class="spin-rev">
+          <ellipse cx="75" cy="75" rx="64" ry="26" transform="rotate(-24 75 75)" stroke="rgba(182,132,255,0.55)" stroke-width="1.2"/>
+          <circle cx="19" cy="100" r="3.5" fill="#b684ff"/>
+        </g>
+        <polygon points="75,32 112,54 112,96 75,118 38,96 38,54" stroke="rgba(92,226,189,0.55)" stroke-width="1.2"/>
+      </svg>
+      <div class="kicker">ERROR 404 · ROUTE NOT FOUND</div>
+      <h1 id="err-title">4<em>0</em>4</h1>
+      <p>This coordinate doesn’t exist in the 3D scene. Head back to the main portfolio or jump straight to my live projects and resume.</p>
+      <div class="actions">
+        <a class="btn-primary" href="/">BACK TO PORTFOLIO ↗</a>
+        <a class="btn-ghost" href="/Gautam-Dutta-CV.pdf" target="_blank" rel="noopener">VIEW RESUME ↗</a>
+      </div>
+      <nav class="quick-links" aria-label="Portfolio sections">
+        <a href="/#showcase">3D STAGE</a>
+        <a href="/#work">WORK</a>
+        <a href="/#journey">JOURNEY</a>
+        <a href="/#contact">CONTACT</a>
+      </nav>
+    </section>
+  </main>
+
+  <footer>GAUTAM DUTTA · NEW DELHI · IAMGAUTAMDUTTA.GITHUB.IO</footer>
+
+  <script>
+    const btn = document.getElementById('theme-toggle');
+    btn?.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      try {
+        localStorage.setItem('gautam-portfolio-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      } catch {}
+    });
+  </script>
+</body>
+</html>
